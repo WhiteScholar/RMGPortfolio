@@ -48,12 +48,19 @@ const isActive = (href: string) => {
             <a href={url('/')} aria-current={isActive('/') ? 'page' : undefined}>Work</a>
             <a href={url('/about/')} aria-current={isActive('/about') ? 'page' : undefined}>About</a>
           </nav>
-          <button class="theme-toggle" type="button" aria-label="Toggle light and dark mode" title="Toggle light and dark mode">
+          <button class="theme-toggle" type="button" role="switch" aria-checked="true" aria-label="Light mode" title="Toggle light and dark mode">
             <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
             <svg class="sun" viewBox="0 0 24 24" aria-hidden="true">
               <circle cx="12" cy="12" r="4" />
               <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
             </svg>
+            <span class="knob" aria-hidden="true">
+              <svg class="sun" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+              </svg>
+              <svg class="moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" /></svg>
+            </span>
           </button>
         </div>
       </div>
@@ -78,10 +85,16 @@ const isActive = (href: string) => {
   // Flip between light and dark, starting from whichever is showing, and remember the choice.
   const root = document.documentElement;
   const systemDark = matchMedia('(prefers-color-scheme: dark)');
-  document.querySelector('.theme-toggle')?.addEventListener('click', () => {
-    const current = root.dataset.theme ?? (systemDark.matches ? 'dark' : 'light');
-    const next = current === 'dark' ? 'light' : 'dark';
+  const toggle = document.querySelector('.theme-toggle');
+  const current = () => root.dataset.theme ?? (systemDark.matches ? 'dark' : 'light');
+  // The switch's position comes from CSS; this keeps its on/off state right for screen readers.
+  const sync = () => toggle?.setAttribute('aria-checked', String(current() === 'light'));
+  sync();
+  systemDark.addEventListener('change', sync);
+  toggle?.addEventListener('click', () => {
+    const next = current() === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
+    sync();
     try {
       localStorage.setItem('theme', next);
     } catch {}
@@ -126,36 +139,59 @@ const isActive = (href: string) => {
   nav a:hover, nav a[aria-current='page'] { color: var(--text); }
 
   .end { display: flex; align-items: center; gap: 1.25rem; }
+  /* Sliding switch, like a light switch: on = light mode. Faint moon and sun at either end
+     of the track, and a knob that carries the current mode's icon (sun on the right in
+     light, moon on the left in dark). */
   .theme-toggle {
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    padding: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 3rem;
+    height: 1.6rem;
+    padding: 0 0.3rem;
     border: 1px solid var(--border);
     border-radius: 999px;
-    background: transparent;
+    background: var(--surface);
     color: var(--muted);
     cursor: pointer;
   }
-  .theme-toggle:hover { color: var(--text); }
+  .theme-toggle:hover { border-color: var(--muted); }
   .theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .theme-toggle svg {
-    width: 1rem;
-    height: 1rem;
+    width: 0.8rem;
+    height: 0.8rem;
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
-  /* Show the moon in light mode (switch to dark) and the sun in dark mode. */
-  .sun { display: none; }
-  :global(:root[data-theme='dark']) .sun { display: block; }
-  :global(:root[data-theme='dark']) .moon { display: none; }
+  .knob {
+    position: absolute;
+    top: 0.15rem;
+    left: 0.15rem;
+    display: grid;
+    place-items: center;
+    width: 1.2rem;
+    height: 1.2rem;
+    border-radius: 50%;
+    background: var(--text);
+    color: var(--bg);
+    transform: translateX(calc(1.5rem - 2px));
+    transition: transform 0.2s ease;
+  }
+  .knob .moon { display: none; }
+  :global(:root[data-theme='dark']) .knob { transform: none; }
+  :global(:root[data-theme='dark']) .knob .sun { display: none; }
+  :global(:root[data-theme='dark']) .knob .moon { display: block; }
   @media (prefers-color-scheme: dark) {
-    :global(:root:not([data-theme='light'])) .sun { display: block; }
-    :global(:root:not([data-theme='light'])) .moon { display: none; }
+    :global(:root:not([data-theme='light'])) .knob { transform: none; }
+    :global(:root:not([data-theme='light'])) .knob .sun { display: none; }
+    :global(:root:not([data-theme='light'])) .knob .moon { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .knob { transition: none; }
   }
   main { min-height: 70vh; }
   .site-footer {

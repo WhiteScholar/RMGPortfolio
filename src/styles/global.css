@@ -1,11 +1,11 @@
 /* Colors follow the system theme unless the header toggle has set data-theme on <html>.
    light-dark(light, dark) picks a value from the active color-scheme. */
 :root {
-  --bg: light-dark(#fafaf9, #141312);
-  --surface: light-dark(#ffffff, #1c1b1a);
+  --bg: light-dark(#ebe8e3, #141312);
+  --surface: light-dark(#f4f2ee, #1c1b1a);
   --text: light-dark(#1c1917, #f0eeec);
-  --muted: light-dark(#6b6560, #a19b95);
-  --border: light-dark(#e7e5e4, #2e2c2a);
+  --muted: light-dark(#5f5952, #a19b95);
+  --border: light-dark(#d6d1ca, #2e2c2a);
   --accent: light-dark(#2f6fdf, #6c9eff);
   --accent-text: light-dark(#ffffff, #0d1220);
   --radius: 10px;

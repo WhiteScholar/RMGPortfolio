@@ -34,18 +34,12 @@ const src = url(assets).replace(/\/?$/, '/');
     aspect-ratio: 1 / 1;
     max-height: 640px;
     border-radius: var(--radius);
-    background: radial-gradient(110% 90% at 50% 35%, #ffffff, #dedad6);
-    --btn-bg: rgb(255 255 255 / 0.8);
+    background: radial-gradient(110% 90% at 50% 35%, light-dark(#ffffff, #2a2927), light-dark(#dedad6, #141312));
+    --btn-bg: light-dark(rgb(255 255 255 / 0.8), rgb(62 60 57 / 0.85));
     --btn-fg: var(--text);
     --btn-active-bg: var(--accent);
     --btn-active-fg: var(--accent-text);
-  }
-  @media (prefers-color-scheme: dark) {
-    book-mockup {
-      background: radial-gradient(110% 90% at 50% 35%, #2a2927, #141312);
-      --btn-bg: rgb(62 60 57 / 0.85);
-      --shadow: rgb(0 0 0 / 0.7);
-    }
+    --shadow: light-dark(rgb(0 0 0 / 0.45), rgb(0 0 0 / 0.7));
   }
   .fallback { max-width: 360px; margin: 0 auto; border-radius: 3px; }
   .hint { text-align: center; font-size: 0.85rem; margin-top: 0.6rem; }

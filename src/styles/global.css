@@ -1,29 +1,20 @@
+/* Colors follow the system theme unless the header toggle has set data-theme on <html>.
+   light-dark(light, dark) picks a value from the active color-scheme. */
 :root {
-  --bg: #fafaf9;
-  --surface: #ffffff;
-  --text: #1c1917;
-  --muted: #6b6560;
-  --border: #e7e5e4;
-  --accent: #2f6fdf;
-  --accent-text: #ffffff;
+  --bg: light-dark(#fafaf9, #141312);
+  --surface: light-dark(#ffffff, #1c1b1a);
+  --text: light-dark(#1c1917, #f0eeec);
+  --muted: light-dark(#6b6560, #a19b95);
+  --border: light-dark(#e7e5e4, #2e2c2a);
+  --accent: light-dark(#2f6fdf, #6c9eff);
+  --accent-text: light-dark(#ffffff, #0d1220);
   --radius: 10px;
   --max: 1120px;
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  color-scheme: light;
+  color-scheme: light dark;
 }
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #141312;
-    --surface: #1c1b1a;
-    --text: #f0eeec;
-    --muted: #a19b95;
-    --border: #2e2c2a;
-    --accent: #6c9eff;
-    --accent-text: #0d1220;
-    color-scheme: dark;
-  }
-}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
 
 *, *::before, *::after { box-sizing: border-box; }
 

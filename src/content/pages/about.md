@@ -1,5 +1,6 @@
 ---
 title: About
+portrait: /images/IMG_1116.jpg
 ---
 Hi, I'm **George Rounds**: game designer, VR enthusiast, forever curious, and always looking to learn something new.
 
